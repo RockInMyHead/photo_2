@@ -16,7 +16,7 @@ import os
 
 from .photo_viewer import PhotoViewer
 from .directory_scanner import DirectoryScanner
-from .face_processor_simple import SimpleFaceProcessor
+from .improved_face_processor import ImprovedFaceProcessor
 from .photo_list_model import PhotoListModel
 from .photo_sorter import PhotoSorter
 from .insight_sorter import InsightFaceSorter
@@ -1323,7 +1323,7 @@ class MainWindowSimplified(QMainWindow):
         self.directory_scanner = DirectoryScanner()
         
         # Face processor
-        self.face_processor = SimpleFaceProcessor()
+        self.face_processor = ImprovedFaceProcessor()
         
         # Photo sorter
         self.photo_sorter = PhotoSorter()

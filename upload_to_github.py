@@ -61,10 +61,10 @@ def main():
 
     # Add remote repository
     print("🌐 Настраиваю удаленный репозиторий...")
-    run_git_command(["git", "remote", "remove", "origin"])
+    run_git_command(["git", "remote", "remove", "origin"]) 
     success, _, _ = run_git_command([
         "git", "remote", "add", "origin",
-        "https://github.com/RockInMyHead/photo.git"
+        "https://github.com/RockInMyHead/photo_2.git"
     ])
     if not success:
         print("❌ Не удалось добавить удаленный репозиторий")
@@ -101,53 +101,39 @@ def main():
 • Тест контрастности
 • Современный дизайн
 
-⚡ ПРОИЗВОДИТЕЛЬНОСТЬ:
-• Многопоточная обработка
-• Оптимизация памяти
-• Быстрая навигация
+🧹 ОЧИСТКА ПРОЕКТА:
+• Удалены тесты и устаревшие файлы
+• Оставлен только рабочий функционал'''
 
-🛠️ ТЕХНИЧЕСКИЕ УЛУЧШЕНИЯ:
-• Исправлены ошибки импорта QListWidget
-• Улучшена контрастность темной темы
-• Добавлена система тестирования интерфейса
-• Оптимизирована работа с сигналами
-• Улучшена обработка Unicode-путей'''
-
-    print("📝 Создаю коммит...")
-    success, _, _ = run_git_command(["git", "commit", "-m", commit_message])
-    if not success:
+    print("💾 Создаю коммит...")
+    success, out, err = run_git_command(["git", "commit", "-m", commit_message])
+    # If nothing to commit, continue
+    if not success and ("nothing to commit" in (out + err).lower()):
+        print("ℹ️ Нет новых изменений для коммита")
+    elif not success:
         print("❌ Не удалось создать коммит")
         return False
 
+    # Detect current branch
+    _, branch_out, _ = run_git_command(["git", "branch", "--show-current"])
+    current_branch = (branch_out or "").strip() or "main"
+    print(f"📌 Текущая ветка: {current_branch}")
+
     # Push to GitHub
     print("🚀 Отправляю на GitHub...")
-    success, _, error = run_git_command(["git", "push", "-u", "origin", "main"])
-
+    success, _, _ = run_git_command(["git", "push", "-u", "origin", current_branch])
     if not success:
-        if "non-fast-forward" in error or "Updates were rejected" in error:
-            print("⚠️  Конфликт с существующим репозиторием. Использую force push...")
-            success, _, _ = run_git_command(["git", "push", "-u", "origin", "main", "--force"])
-        else:
-            print(f"❌ Ошибка при отправке: {error}")
+        print("⚠️ Пробую принудительную отправку...")
+        success, _, _ = run_git_command(["git", "push", "-u", "origin", current_branch, "--force"])
+        if not success:
+            print("❌ Не удалось отправить на GitHub")
             return False
 
-    if success:
-        print("\n🎉 ПРОЕКТ УСПЕШНО ЗАГРУЖЕН НА GITHUB!")
-        print("=" * 60)
-        print("📂 Репозиторий: https://github.com/RockInMyHead/photo")
-        print("\n✅ Что было загружено:")
-        print("• main_simple.py - главный файл приложения")
-        print("• ui/ - папка с интерфейсом")
-        print("• Все настройки и конфигурации")
-        print("• Документация проекта")
-        print("• Система тем и настроек")
-        print("\n🔍 Проверьте репозиторий на GitHub!")
-        return True
-    else:
-        print("❌ Не удалось загрузить проект")
-        return False
-
+    print("=" * 60)
+    print("🎉 Проект успешно загружен на GitHub!")
+    print("🌐 Репозиторий: https://github.com/RockInMyHead/photo_2")
+    print("=" * 60)
+    return True
 
 if __name__ == "__main__":
-    success = main()
-    sys.exit(0 if success else 1)
+    main()
